@@ -1,0 +1,114 @@
+enum TrainStatus {
+  ON_TIME
+  DELAYED
+}
+
+enum CoachClass {
+  SHOVON_CHAIR
+  SNIGDHA
+  AC_BERTH
+}
+
+enum SeatType {
+  WINDOW
+  AISLE
+  MIDDLE
+}
+
+enum SeatStatus {
+  AVAILABLE
+  LOCKED
+  BOOKED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  USED
+  CANCELLED
+}
+
+model Train {
+  id               String      @id @default(cuid())
+  number           String      @unique
+  name             String
+  origin           String
+  destination      String
+  departureTime    DateTime
+  arrivalTime      DateTime
+  status           TrainStatus @default(ON_TIME)
+  delayMinutes     Int         @default(0)
+  currentStopOrder Int         @default(1)
+  stops            RouteStop[]
+  coaches          Coach[]
+  bookings         Booking[]
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  @@index([origin, destination])
+}
+
+model RouteStop {
+  id            String    @id @default(cuid())
+  trainId       String
+  stationName   String
+  stopOrder     Int
+  arrivalTime   DateTime?
+  departureTime DateTime?
+  train         Train     @relation(fields: [trainId], references: [id], onDelete: Cascade)
+
+  @@unique([trainId, stopOrder])
+}
+
+model Coach {
+  id        String     @id @default(cuid())
+  trainId   String
+  code      String
+  classType CoachClass
+  fare      Int
+  train     Train      @relation(fields: [trainId], references: [id], onDelete: Cascade)
+  seats     Seat[]
+  bookings  Booking[]
+
+  @@unique([trainId, code])
+}
+
+model Seat {
+  id              String       @id @default(cuid())
+  coachId         String
+  seatNumber      String
+  seatType        SeatType     @default(WINDOW)
+  status          SeatStatus   @default(AVAILABLE)
+  lockedBySession String?
+  lockedUntil     DateTime?
+  coach           Coach        @relation(fields: [coachId], references: [id], onDelete: Cascade)
+  bookingSeat     BookingSeat?
+
+  @@unique([coachId, seatNumber])
+  @@index([coachId, status])
+}
+
+model Booking {
+  id             String        @id @default(cuid())
+  ticketCode     String        @unique
+  userId         String?
+  trainId        String
+  coachId        String
+  passengerName  String
+  passengerPhone String
+  totalFare      Int
+  status         BookingStatus @default(CONFIRMED)
+  train          Train         @relation(fields: [trainId], references: [id])
+  coach          Coach         @relation(fields: [coachId], references: [id])
+  seats          BookingSeat[]
+  createdAt      DateTime      @default(now())
+
+  @@index([userId])
+}
+
+model BookingSeat {
+  id        String  @id @default(cuid())
+  bookingId String
+  seatId    String  @unique
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  seat      Seat    @relation(fields: [seatId], references: [id])
+}
