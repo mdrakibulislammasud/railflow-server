@@ -4,7 +4,7 @@ import { prisma } from "./prisma.js";
 import nodemailer from "nodemailer";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 
-const ALLOWED_SIGNUP_ROLES = new Set(["STUDENT", "TUTOR"]);
+const ALLOWED_SIGNUP_ROLES = new Set(["USER"]);
 
 const transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",
@@ -25,7 +25,7 @@ export const auth = betterAuth({
     additionalFields: {
       role: {
         type: "string",
-        defaultValue: "STUDENT",
+        defaultValue: "USER",
         required: false,
         input: true, // Allowed on sign-up, strictly validated in hooks.before below
       },
@@ -52,7 +52,7 @@ export const auth = betterAuth({
             !ALLOWED_SIGNUP_ROLES.has(body.role)
           ) {
             throw new APIError("BAD_REQUEST", {
-              message: "Invalid role. Only STUDENT or TUTOR can register.",
+              message: "Invalid role. Only USER can register.",
             });
           }
         }

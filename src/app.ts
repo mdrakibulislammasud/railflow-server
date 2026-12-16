@@ -16,7 +16,7 @@ app.use(
 );
 
 // Better Auth handler
-app.all("/api/auth/*", toNodeHandler(auth));
+app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 
