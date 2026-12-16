@@ -1,9 +1,9 @@
-import type { Request, Response } from "express";
+﻿import type { Request, Response } from "express";
 import {
   createBooking,
   getBookingByTicketCode,
   markTicketUsed,
-} from "./booking.service";
+} from "./booking.service.js";
 
 export async function handleCreateBooking(req: Request, res: Response) {
   const user = (req as Request & { user?: { id: string } }).user;

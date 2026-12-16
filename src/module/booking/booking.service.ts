@@ -1,7 +1,7 @@
 import crypto from "crypto";
-import { BookingStatus, SeatStatus } from "../../../generated/prisma/enums";
-import { prisma } from "../../lib/prisma";
-import { releaseExpiredLocks } from "../seat/seat.service";
+import { BookingStatus, SeatStatus } from "../../../generated/prisma/enums.js";
+import { prisma } from "../../lib/prisma.js";
+import { releaseExpiredLocks } from "../seat/seat.service.js";
 
 function generateTicketCode() {
   return `RLW-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;

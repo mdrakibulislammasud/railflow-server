@@ -1,5 +1,5 @@
-import type { Request, Response } from "express";
-import { getLiveRouteStatus, searchTrains } from "./train.service";
+﻿import type { Request, Response } from "express";
+import { getLiveRouteStatus, searchTrains } from "./train.service.js";
 
 export async function handleSearchTrains(req: Request, res: Response) {
   try {

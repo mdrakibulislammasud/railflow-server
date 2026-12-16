@@ -1,5 +1,5 @@
-import { Router } from "express";
-import { handleLiveRouteStatus, handleSearchTrains } from "./train.controller";
+﻿import { Router } from "express";
+import { handleLiveRouteStatus, handleSearchTrains } from "./train.controller.js";
 
 const router = Router();
 

@@ -1,5 +1,5 @@
-import { Router } from "express";
-import { handleGetSeats, handleLockSeats, handleUnlockSeats } from "./seat.controller";
+﻿import { Router } from "express";
+import { handleGetSeats, handleLockSeats, handleUnlockSeats } from "./seat.controller.js";
 
 const router = Router();
 

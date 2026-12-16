@@ -1,5 +1,5 @@
-import type { Request, Response } from "express";
-import { getCoachSeats, lockSeats, unlockSeats } from "./seat.service";
+﻿import type { Request, Response } from "express";
+import { getCoachSeats, lockSeats, unlockSeats } from "./seat.service.js";
 
 export async function handleGetSeats(req: Request, res: Response) {
   try {

@@ -1,10 +1,10 @@
 import express from "express";
 import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "./lib/auth";
-import trainRoutes from "./module/train/train.routes";
-import seatRoutes from "./module/seat/seat.routes";
-import bookingRoutes from "./module/booking/booking.routes";
+import { auth } from "./lib/auth.js";
+import trainRoutes from "./module/train/train.routes.js";
+import seatRoutes from "./module/seat/seat.routes.js";
+import bookingRoutes from "./module/booking/booking.routes.js";
 
 const app = express();
 
