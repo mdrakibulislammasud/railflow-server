@@ -1,14 +1,14 @@
 import { Router } from "express";
-import { optionalAuth } from "../../middleware/auth";
+import auth from "../../middleware/auth.js";
 import {
   handleConsumeTicket,
   handleCreateBooking,
   handleVerifyTicket,
-} from "./booking.controller";
+} from "./booking.controller.js";
 
 const router = Router();
 
-router.post("/", optionalAuth, handleCreateBooking);
+router.post("/", auth({ optional: true }), handleCreateBooking);
 router.get("/verify/:ticketCode", handleVerifyTicket);
 router.patch("/verify/:ticketCode/consume", handleConsumeTicket);
 

@@ -4,7 +4,7 @@ import { getCoachSeats, lockSeats, unlockSeats } from "./seat.service";
 export async function handleGetSeats(req: Request, res: Response) {
   try {
     const coachId = typeof req.query.coachId === "string" ? req.query.coachId : undefined;
-    const data = await getCoachSeats(req.params.trainId, coachId);
+    const data = await getCoachSeats(req.params.trainId as string, coachId);
     if (!data) {
       return res.status(404).json({ error: "Coach or train seats not found" });
     }

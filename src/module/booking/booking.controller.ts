@@ -29,7 +29,7 @@ export async function handleCreateBooking(req: Request, res: Response) {
 
 export async function handleVerifyTicket(req: Request, res: Response) {
   try {
-    const booking = await getBookingByTicketCode(req.params.ticketCode);
+    const booking = await getBookingByTicketCode(req.params.ticketCode as string);
     if (!booking) {
       return res.status(404).json({ valid: false, error: "Invalid ticket code" });
     }
@@ -45,7 +45,7 @@ export async function handleVerifyTicket(req: Request, res: Response) {
 }
 
 export async function handleConsumeTicket(req: Request, res: Response) {
-  const result = await markTicketUsed(req.params.ticketCode);
+  const result = await markTicketUsed(req.params.ticketCode as string);
   if (!result.ok) {
     return res.status(result.status).json({
       valid: false,

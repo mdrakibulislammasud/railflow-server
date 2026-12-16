@@ -1,4 +1,4 @@
-import { SeatStatus } from "../../../generated/prisma";
+import { SeatStatus } from "../../../generated/prisma/enums";
 import { prisma } from "../../lib/prisma";
 
 export async function searchTrains(params: {

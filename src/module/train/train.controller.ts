@@ -18,7 +18,7 @@ export async function handleSearchTrains(req: Request, res: Response) {
 
 export async function handleLiveRouteStatus(req: Request, res: Response) {
   try {
-    const data = await getLiveRouteStatus(req.params.trainId);
+    const data = await getLiveRouteStatus(req.params.trainId as string);
     if (!data) {
       return res.status(404).json({ error: "Train not found" });
     }

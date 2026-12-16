@@ -1,4 +1,4 @@
-import { SeatStatus } from "../../../generated/prisma";
+import { SeatStatus } from "../../../generated/prisma/enums";
 import { prisma } from "../../lib/prisma";
 
 const LOCK_DURATION_MS = 5 * 60 * 1000; // 5 minutes
