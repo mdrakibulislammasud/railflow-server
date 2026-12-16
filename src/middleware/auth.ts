@@ -1,3 +1,4 @@
+﻿import "../types/express.js";
 import type { NextFunction, Request, Response } from "express";
 import { fromNodeHeaders } from "better-auth/node";
 import { auth as authFromLib } from "../lib/auth.js";
