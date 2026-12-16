@@ -1,4 +1,4 @@
-import express from "express";
+﻿import express from "express";
 import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.js";
@@ -20,6 +20,14 @@ app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 
+
+app.get("/", (_req, res) => {
+  res.json({
+    success: true,
+    message: "RailFlow API is running",
+    status: "healthy",
+  });
+});
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
@@ -29,3 +37,4 @@ app.use("/api", seatRoutes);
 app.use("/api/bookings", bookingRoutes);
 
 export default app;
+
